@@ -1,4 +1,3 @@
-import base64
 import datetime
 import os
 import re
@@ -6,19 +5,32 @@ import re
 import pytest
 from pytest_html import extras
 from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
 
 from pages.login_page import LoginPage
 from utils.helpers import USUARIO_VALIDO, PASSWORD_VALIDO
+from utils.logger import get_logger
+
+log = get_logger("conftest")
 
 
 @pytest.fixture
 def driver():
     """Abre un navegador nuevo por test y lo cierra al terminar."""
-    driver = webdriver.Chrome()
+    opciones = Options()
+    opciones.add_experimental_option(
+        "prefs",
+        {
+            "credentials_enable_service": False,
+            "profile.password_manager_enabled": False,
+            "profile.password_manager_leak_detection": False,
+        },
+    )
+    driver = webdriver.Chrome(options=opciones)
     driver.maximize_window()
     yield driver
     driver.quit()
-
+    
 
 @pytest.fixture
 def driver_logueado(driver):
@@ -37,8 +49,11 @@ def pytest_runtest_makereport(item, call):
 
     if report.when == "call" and report.failed:
         driver = item.funcargs.get("driver")
+        mensaje = getattr(getattr(report.longrepr, "reprcrash", None), "message", "")
+        log.error(f"FALLO: {item.nodeid} - {mensaje}")
+        
         if driver is None:
-            return  # test sin navegador (por ejemplo, de API)
+            return  # test sin navegador (API)
 
         nombre = re.sub(r"[^\w\-]", "_", item.name)
         timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -50,3 +65,10 @@ def pytest_runtest_makereport(item, call):
         adjuntos = getattr(report, "extras", [])
         adjuntos.append(extras.png(driver.get_screenshot_as_base64()))
         report.extras = adjuntos
+
+
+@pytest.fixture(autouse=True)
+def registrar_test(request):
+    log.info(f"INICIO: {request.node.nodeid}")
+    yield
+    log.info(f"FIN: {request.node.nodeid}")

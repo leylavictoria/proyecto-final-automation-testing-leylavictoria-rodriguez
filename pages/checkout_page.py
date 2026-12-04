@@ -3,6 +3,9 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 from utils.helpers import TIMEOUT
+from utils.logger import get_logger
+
+log = get_logger("checkout_page")
 
 
 class CheckoutPage:
@@ -21,24 +24,38 @@ class CheckoutPage:
         self.wait = WebDriverWait(driver, TIMEOUT)
 
     def completar_datos(self, nombre, apellido, codigo_postal):
+        log.info(
+            f"Completando datos: nombre='{nombre}', apellido='{apellido}', "
+            f"código postal='{codigo_postal}'"
+        )
         self.wait.until(
             EC.visibility_of_element_located(self.CAMPO_NOMBRE)
         ).send_keys(nombre)
-        self.driver.find_element(*self.CAMPO_APELLIDO).send_keys(apellido)
-        self.driver.find_element(*self.CAMPO_CODIGO_POSTAL).send_keys(codigo_postal)
+        self.wait.until(
+            EC.visibility_of_element_located(self.CAMPO_APELLIDO)
+        ).send_keys(apellido)
+        self.wait.until(
+            EC.visibility_of_element_located(self.CAMPO_CODIGO_POSTAL)
+        ).send_keys(codigo_postal)
 
     def continuar(self):
-        self.driver.find_element(*self.BOTON_CONTINUAR).click()
+        log.info("Click en Continue")
+        self.wait.until(EC.element_to_be_clickable(self.BOTON_CONTINUAR)).click()
 
     def finalizar(self):
+        log.info("Click en Finish")
         self.wait.until(EC.element_to_be_clickable(self.BOTON_FINALIZAR)).click()
 
     def obtener_error(self):
-        return self.wait.until(
+        texto = self.wait.until(
             EC.visibility_of_element_located(self.MENSAJE_ERROR)
         ).text
+        log.info(f"Mensaje de error mostrado: '{texto}'")
+        return texto
 
     def obtener_confirmacion(self):
-        return self.wait.until(
+        texto = self.wait.until(
             EC.visibility_of_element_located(self.MENSAJE_CONFIRMACION)
         ).text
+        log.info(f"Mensaje de confirmación: '{texto}'")
+        return texto
