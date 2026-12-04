@@ -8,6 +8,7 @@ BASE_URL = "https://www.saucedemo.com/"
 USUARIO_VALIDO = "standard_user"
 PASSWORD_VALIDO = "secret_sauce"
 USUARIO_BLOQUEADO = "locked_out_user"
+API_URL = "https://jsonplaceholder.typicode.com"
  
 TIMEOUT = 10  # segundos para las esperas explícitas
  
