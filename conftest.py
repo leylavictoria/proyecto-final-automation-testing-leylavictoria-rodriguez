@@ -13,7 +13,6 @@ from utils.logger import get_logger
 
 log = get_logger("conftest")
 
-
 @pytest.fixture
 def driver():
     """Abre un navegador nuevo por test y lo cierra al terminar."""
@@ -26,12 +25,21 @@ def driver():
             "profile.password_manager_leak_detection": False,
         },
     )
+
+    en_ci = os.environ.get("CI") == "true"
+    if en_ci:
+        # En GitHub Actions no hay pantalla: Chrome corre sin ventana
+        opciones.add_argument("--headless=new")
+        opciones.add_argument("--no-sandbox")
+        opciones.add_argument("--disable-dev-shm-usage")
+        opciones.add_argument("--window-size=1920,1080")
+
     driver = webdriver.Chrome(options=opciones)
-    driver.maximize_window()
+    if not en_ci:
+        driver.maximize_window()
     yield driver
     driver.quit()
     
-
 @pytest.fixture
 def driver_logueado(driver):
     """Navegador ya logueado con el usuario válido."""
