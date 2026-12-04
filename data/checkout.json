@@ -1,0 +1,12 @@
+{
+  "valido": {
+    "nombre": "Leyla",
+    "apellido": "Rodriguez",
+    "codigo_postal": "1900"
+  },
+  "casos_invalidos": [
+    {"caso": "sin_nombre", "nombre": "", "apellido": "Rodriguez", "codigo_postal": "1900", "mensaje_esperado": "First Name is required"},
+    {"caso": "sin_apellido", "nombre": "Leyla", "apellido": "", "codigo_postal": "1900", "mensaje_esperado": "Last Name is required"},
+    {"caso": "sin_codigo_postal", "nombre": "Leyla", "apellido": "Rodriguez", "codigo_postal": "", "mensaje_esperado": "Postal Code is required"}
+  ]
+}

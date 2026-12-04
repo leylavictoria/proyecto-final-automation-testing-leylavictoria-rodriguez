@@ -11,3 +11,6 @@ env/
 
 # Configuración del editor
 .vscode/
+
+# Capturas generadas por los tests
+reports/screenshots/

@@ -1,0 +1,5 @@
+caso,usuario,password,mensaje_esperado
+credenciales_invalidas,usuario_inexistente,password_incorrecta,do not match any user
+usuario_bloqueado,locked_out_user,secret_sauce,locked out
+usuario_vacio,,,Username is required
+password_vacio,standard_user,,Password is required
