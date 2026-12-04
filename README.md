@@ -1,5 +1,7 @@
 # Proyecto Final - Framework de Automatización de Testing
 
+![Tests](https://github.com/leylavictoria/proyecto-final-automation-testing-leylavictoria-rodriguez/actions/workflows/tests.yml/badge.svg)
+
 Framework de automatización de pruebas en Python que combina pruebas de **UI** (Selenium WebDriver sobre SauceDemo) y pruebas de **API** (Requests sobre JSONPlaceholder), con Page Object Model, datos externos, reportes HTML con capturas y logging.
 
 ## 🎯 Propósito del Proyecto
@@ -124,6 +126,10 @@ python -m pytest -k "sin_apellido"
 * **Capturas automáticas** al fallar, adjuntas al reporte HTML
 * **Logging** de los pasos clave
 * **Tests independientes**: cada test abre y cierra su propio navegador mediante un fixture
+
+## 🔄 Integración Continua (GitHub Actions)
+
+Cada `push` al repositorio ejecuta automáticamente toda la suite en GitHub Actions (Chrome en modo headless). Al terminar, el reporte HTML, las capturas y los logs quedan guardados como **artefactos**: se descargan desde la pestaña *Actions* → la ejecución → sección *Artifacts* (`reportes-y-logs`).
 
 ## 📝 Notas
 
